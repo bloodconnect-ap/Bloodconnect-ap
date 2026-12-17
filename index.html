@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b5122b">
+<title>BloodConnect AP</title>
+<style>
+:root{--red:#b5122b;--red2:#d92c45;--ink:#20242b;--muted:#68717e;--line:#f0d9de;--soft:#fff3f5;--bg:#fff;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:#f8f8fa;color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;min-height:100vh;background:white;box-shadow:0 0 40px #2610170a}
+header{height:76px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;color:var(--red);font-weight:850;font-size:20px}.mark{height:42px;width:42px;border-radius:14px;background:var(--red);color:white;display:grid;place-items:center;font-size:24px}
+.headright{display:flex;align-items:center;gap:12px}.loc{font-size:12px;color:var(--muted);font-weight:700}.bell{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;position:relative}.count{background:var(--red);color:white;border-radius:99px;font-size:10px;padding:2px 5px;position:absolute;top:-7px;right:-6px}
+main{padding:28px 28px 40px}.welcome{background:linear-gradient(115deg,#a90f29,#d92c45);color:white;border-radius:22px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:150px}.welcome h1{font-size:clamp(25px,4vw,38px);margin:0 0 7px}.welcome p{margin:0;color:#ffe7eb}.welcome .bigheart{font-size:64px;opacity:.9}
+.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:850;text-transform:uppercase;color:#ffe2e7}.section-title{margin:28px 0 14px}.section-title h2{margin:0;font-size:22px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.homecards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.homecard{background:white;border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:left;min-height:170px;transition:.18s}.homecard:hover{border-color:#d98b99;transform:translateY(-2px);box-shadow:0 12px 28px #9c14200d}.homeicon{width:48px;height:48px;background:var(--soft);color:var(--red);border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}.homecard b{display:block;font-size:17px}.homecard span{font-size:13px;color:var(--muted);display:block;margin-top:5px}.arrow{color:var(--red);font-weight:900;float:right}
+.view{display:none}.view.active{display:block}.back{border:0;background:transparent;color:var(--red);font-weight:800;padding:8px 0;margin-bottom:8px}.panel{border:1px solid var(--line);border-radius:20px;padding:24px;background:white;max-width:850px;margin:auto}.panel h2{margin:0 0 5px;font-size:25px}.panel .intro{margin:0 0 22px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #e3d5d9;border-radius:11px;padding:12px;background:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #b5122b12}.wide{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#5c6470;line-height:1.45}.checkline input{margin-top:2px}.submit{border:0;border-radius:12px;background:var(--red);color:white;font-weight:800;padding:13px 18px;width:100%;margin-top:16px}.submit:hover{background:#950d23}.notice{background:#fff6e8;border:1px solid #f2dfbd;color:#72551d;padding:12px 14px;border-radius:12px;font-size:12px;margin:15px 0}.success{display:none;background:#eefaf3;border:1px solid #b9e4c9;color:#17633b;padding:12px;border-radius:12px;margin-top:14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--soft);padding:15px;border-radius:14px}.stat b{font-size:24px;color:var(--red);display:block}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0}.toolbar input{max-width:300px;padding:10px;border:1px solid var(--line);border-radius:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#fff5f6;color:#7d2535}td{color:#505966}.empty{text-align:center;padding:28px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;color:#5c6470;font-weight:750;font-size:12px}.tab.active{background:var(--red);border-color:var(--red);color:white}
+footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){header{padding:0 15px;height:68px}.brand{font-size:16px}.mark{width:37px;height:37px}.loc{display:none}main{padding:17px 15px 30px}.welcome{padding:22px;min-height:130px}.welcome .bigheart{font-size:45px}.homecards{grid-template-columns:1fr}.homecard{min-height:112px;display:grid;grid-template-columns:52px 1fr;align-items:center;column-gap:12px;padding:15px}.homeicon{grid-row:span 2;margin:0}.homecard span{margin:2px 0}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
+</style>
+</head>
+<body><div class="shell">
+<header>
+ <div class="brand"><div class="mark">♥</div><span>BloodConnect AP</span></div>
+ <div class="headright"><span class="loc">ANDHRA PRADESH</span><button class="bell" onclick="showView('admin')" aria-label="Admin login and notifications">🔔<span class="count" id="bellCount">0</span></button></div>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="welcome"><div><div class="eyebrow">Andhra Pradesh · Community initiative</div><h1>Every donor can save a life.</h1><p>Connecting voluntary donors with safe blood-donation support.</p></div><div class="bigheart">♥</div></div>
+ <div class="section-title"><h2>What would you like to do?</h2><p>Choose an option to continue. Each option opens its own screen.</p></div>
+ <div class="homecards">
+  <button class="homecard" onclick="showView('donor')"><div class="homeicon">🩸</div><b>Become a Donor</b><span>Register your interest and location <i class="arrow">→</i></span></button>
+  <button class="homecard" onclick="showView('team')"><div class="homeicon">🤝</div><b>Join Our Team</b><span>Volunteer with BloodConnect AP <i class="arrow">→</i></span></button>
+  <button class="homecard" onclick="showView('request')"><div class="homeicon">❤️</div><b>Request Blood</b><span>Submit a request for verification <i class="arrow">→</i></span></button>
+ </div>
+ <div class="section-title"><h2>Our commitment</h2><p>Privacy, verification and safe donation through licensed blood banks and hospitals.</p></div>
+ <div class="notice">For an urgent medical need, contact the treating hospital or a licensed blood bank immediately. This community platform is not an emergency service or blood bank.</div>
+</section>
+
+<section id="donor" class="view">
+ <button class="back" onclick="showView('home')">← Back to home</button>
+ <div class="panel"><h2>Donor registration</h2><p class="intro">Share your details to express interest in voluntary blood donation.</p>
+ <form id="donorForm"><div class="grid">
+  <div class="field"><label>Full name *</label><input name="name" required maxlength="70" placeholder="Enter your name"></div>
+  <div class="field"><label>Blood group *</label><select name="blood" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+  <div class="field"><label>Mobile number *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div>
+  <div class="field"><label>Age *</label><input name="age" type="number" min="18" max="65" required placeholder="18 or above"></div>
+  <div class="field"><label>District *</label><select id="dDistrict" name="district" required><option value="">Select district</option></select></div>
+  <div class="field"><label>Mandal *</label><input name="mandal" required placeholder="Enter mandal"></div>
+  <div class="field"><label>Village / Town *</label><input name="village" required placeholder="Enter village or town"></div>
+  <div class="field"><label>Preferred contact method</label><select name="contact"><option>Phone call</option><option>SMS</option><option>WhatsApp (only after consent)</option></select></div>
+  <div class="field wide"><label class="checkline"><input type="checkbox" required> I am voluntarily expressing interest. I agree that the project admin may contact me about this registration. I understand eligibility is assessed by qualified medical staff.</label></div>
+ </div><div class="notice">Your details are sent securely to the BloodConnect AP online database after the admin configures the connection. Share only information you consent to provide.</div><button class="submit">Submit donor registration</button><div class="success" id="donorSuccess"></div></form>
+ </div>
+</section>
+
+<section id="team" class="view">
+ <button class="back" onclick="showView('home')">← Back to home</button>
+ <div class="panel"><h2>Join BloodConnect AP team</h2><p class="intro">Volunteer to support awareness, coordination and community outreach.</p>
+ <form id="teamForm"><div class="grid">
+  <div class="field"><label>Full name *</label><input name="name" required maxlength="70"></div>
+  <div class="field"><label>Mobile number *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div>
+  <div class="field"><label>District *</label><select id="tDistrict" name="district" required><option value="">Select district</option></select></div>
+  <div class="field"><label>Mandal *</label><input name="mandal" required></div>
+  <div class="field"><label>Village / Town *</label><input name="village" required></div>
+  <div class="field"><label>How can you help? *</label><select name="role" required><option value="">Choose area</option><option>Awareness and social media</option><option>Volunteer coordination</option><option>Blood bank / hospital liaison</option><option>Website and technical support</option><option>Community outreach</option></select></div>
+  <div class="field wide"><label>Why would you like to join? (optional)</label><textarea name="message" rows="3" maxlength="400" placeholder="A few words about your interest"></textarea></div>
+  <div class="field wide"><label class="checkline"><input type="checkbox" required> I consent to being contacted about volunteering and understand this is not an employment offer.</label></div>
+ </div><div class="notice">Your application is submitted to the BloodConnect AP online database after setup.</div><button class="submit">Submit team application</button><div class="success" id="teamSuccess"></div></form>
+ </div>
+</section>
+
+<section id="request" class="view">
+ <button class="back" onclick="showView('home')">← Back to home</button>
+ <div class="panel"><h2>Request blood support</h2><p class="intro">Submit a request for admin review. Do not wait for this form in an emergency.</p>
+ <form id="requestForm"><div class="grid">
+  <div class="field"><label>Blood group needed *</label><select name="blood" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+  <div class="field"><label>Units requested *</label><select name="units" required><option value="">Select units</option><option>1</option><option>2</option><option>3</option><option>4</option><option>To be confirmed by hospital</option></select></div>
+  <div class="field"><label>District *</label><select id="rDistrict" name="district" required><option value="">Select district</option></select></div>
+  <div class="field"><label>Mandal *</label><input name="mandal" required></div>
+  <div class="field"><label>Village / Town *</label><input name="village" required></div>
+  <div class="field"><label>Hospital / licensed blood bank *</label><input name="hospital" required placeholder="Hospital or blood bank name"></div>
+  <div class="field"><label>Required by (date) *</label><input name="date" type="date" required></div>
+  <div class="field"><label>Contact mobile *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div>
+  <div class="field wide"><label class="checkline"><input type="checkbox" required> I confirm this request is genuine and authorize the admin team to contact me for verification. I will coordinate collection and transfusion only through the hospital / licensed blood bank.</label></div>
+ </div><div class="notice">Never enter patient name, Aadhaar number, diagnosis or medical records. Requests are submitted for admin verification; this is not an emergency service.</div><button class="submit">Submit blood request</button><div class="success" id="requestSuccess"></div></form>
+ </div>
+</section>
+
+<section id="admin" class="view">
+ <button class="back" onclick="showView('home')">← Back to home</button>
+ <div class="panel" id="loginPanel"><h2>Admin secure login</h2><p class="intro">Authorized BloodConnect AP administrators only.</p>
+  <form id="loginForm"><div class="grid"><div class="field wide"><label>Admin email</label><input name="email" type="email" autocomplete="username" required></div><div class="field wide"><label>Password</label><input name="password" type="password" autocomplete="current-password" required minlength="8"></div></div><button class="submit">Sign in securely</button><div class="success" id="loginMessage"></div></form>
+ </div>
+ <div class="panel" id="dashboardPanel" style="max-width:100%;display:none"><div class="toolbar"><div><h2>Admin dashboard</h2><p class="intro">Live online records · Mobile numbers visible to authorized admins only.</p></div><button class="tab" id="logoutBtn">Log out</button></div>
+ <div class="stats"><div class="stat"><b id="donorTotal">0</b><span>Donors</span></div><div class="stat"><b id="teamTotal">0</b><span>Team members</span></div><div class="stat"><b id="requestTotal">0</b><span>Blood requests</span></div></div>
+ <div class="toolbar"><b>Submission notifications</b><button class="tab" id="markReadBtn">Mark all as read</button></div><div id="notifications" class="notice">No notifications yet.</div>
+ <div class="tabs"><button class="tab active" data-tab="donors">Donors</button><button class="tab" data-tab="team_members">Team Members</button><button class="tab" data-tab="blood_requests">Blood Requests</button></div>
+ <div class="toolbar"><input id="tableSearch" placeholder="Search name, mobile, district…" aria-label="Search records"><button class="tab" id="refreshBtn">Refresh</button><button class="tab" id="exportBtn">Export current list (CSV)</button></div>
+ <div id="adminTable" class="tablewrap"><div class="empty">Sign in to load records.</div></div>
+ </div>
+</section>
+</main>
+<footer><span>© BloodConnect AP · Online database edition · BloodConnect AP</span><span>Not a blood bank or emergency service · AP, India</span></footer>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const districts=['Alluri Sitharama Raju','Anakapalli','Ananthapuramu','Annamayya','Bapatla','Chittoor','Dr. B.R. Ambedkar Konaseema','East Godavari','Eluru','Guntur','Kakinada','Krishna','Kurnool','Nandyal','NTR','Palnadu','Parvathipuram Manyam','Prakasam','Sri Potti Sriramulu Nellore','Sri Sathya Sai','Srikakulam','Tirupati','Visakhapatnam','Vizianagaram','West Godavari','YSR Kadapa'];
+['dDistrict','tDistrict','rDistrict'].forEach(id=>{const el=document.getElementById(id);districts.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;el.appendChild(o)})});
+let currentTab='donors', records=[], notifications=[], channel=null, currentUser=null;
+const tableMap={donors:'donors',team_members:'team_members',blood_requests:'blood_requests'};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')initAdmin()}
+window.showView=showView;
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function showMessage(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block'}
+async function submitRecord(formId,table,msgId,label){const f=document.getElementById(formId);f.addEventListener('submit',async e=>{e.preventDefault();const btn=f.querySelector('button[type=submit],button.submit');btn.disabled=true;try{if(!supabase)throw new Error('Website setup pending: add your Supabase URL and anon key in this file first.');const data=formData(f);const {error}=await supabase.from(table).insert(data);if(error)throw error;f.reset();showMessage(msgId,`${label} submitted successfully. Thank you!`)}catch(err){showMessage(msgId,`Could not submit: ${err.message}`)}finally{btn.disabled=false}})}
+submitRecord('donorForm','donors','donorSuccess','Donor registration');
+submitRecord('teamForm','team_members','teamSuccess','Team application');
+submitRecord('requestForm','blood_requests','requestSuccess','Blood request');
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function isAdmin(user){return user?.app_metadata?.role==='admin'}
+async function initAdmin(){if(!configured){document.getElementById('loginPanel').style.display='block';document.getElementById('dashboardPanel').style.display='none';showMessage('loginMessage','Setup required: add the Supabase project URL and anon key in this HTML, then run the SQL setup file in Supabase.');return}const {data:{session}}=await supabase.auth.getSession();currentUser=session?.user||null;renderAuth();if(currentUser&&isAdmin(currentUser)){await loadDashboard();subscribeRealtime()}else if(currentUser){showMessage('loginMessage','This account is not authorized as an administrator.');await supabase.auth.signOut();currentUser=null;renderAuth()}}
+function renderAuth(){const ok=!!currentUser&&isAdmin(currentUser);document.getElementById('loginPanel').style.display=ok?'none':'block';document.getElementById('dashboardPanel').style.display=ok?'block':'none'}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabase){await initAdmin();return}const d=formData(e.currentTarget);const {data,error}=await supabase.auth.signInWithPassword({email:d.email,password:d.password});if(error){showMessage('loginMessage',error.message);return}currentUser=data.user;if(!isAdmin(currentUser)){await supabase.auth.signOut();currentUser=null;showMessage('loginMessage','Access denied: this account is not an approved admin.');renderAuth();return}renderAuth();await loadDashboard();subscribeRealtime()});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{if(channel)await supabase.removeChannel(channel);channel=null;await supabase.auth.signOut();currentUser=null;renderAuth();document.getElementById('bellCount').textContent='0'});
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{currentTab=b.dataset.tab;document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderTable()}));
+document.getElementById('tableSearch').addEventListener('input',renderTable);
+document.getElementById('refreshBtn').addEventListener('click',loadDashboard);
+document.getElementById('markReadBtn').addEventListener('click',markAllRead);
+async function loadDashboard(){if(!currentUser||!isAdmin(currentUser))return;try{for(const table of Object.keys(tableMap)){const {data,error}=await supabase.from(table).select('*').order('created_at',{ascending:false});if(error)throw error;tableMap[table+'_data']=data||[]}records=tableMap[currentTab+'_data']||[];for(const [table,id] of [['donors','donorTotal'],['team_members','teamTotal'],['blood_requests','requestTotal']])document.getElementById(id).textContent=(tableMap[table+'_data']||[]).length;const {data:n,error:ne}=await supabase.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);if(ne)throw ne;notifications=n||[];renderNotifications();renderTable()}catch(err){document.getElementById('adminTable').innerHTML=`<div class="empty">${esc(err.message)}</div>`}}
+function renderTable(){records=tableMap[currentTab+'_data']||[];const q=document.getElementById('tableSearch').value.trim().toLowerCase();const rows=records.filter(r=>Object.values(r).some(v=>String(v??'').toLowerCase().includes(q)));const cols=currentTab==='donors'?['name','blood','phone','age','district','mandal','village','contact']:currentTab==='team_members'?['name','phone','district','mandal','village','role','message']:['blood','units','district','mandal','village','hospital','date','phone'];document.getElementById('adminTable').innerHTML=rows.length?`<table><thead><tr>${cols.map(c=>`<th>${c.replaceAll('_',' ').replace(/^./,x=>x.toUpperCase())}</th>`).join('')}<th>Submitted</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}<td>${r.created_at?new Date(r.created_at).toLocaleString():''}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">No matching ${currentTab.replaceAll('_',' ')}.</div>`}
+function renderNotifications(){const unread=notifications.filter(n=>!n.is_read).length;document.getElementById('bellCount').textContent=unread;document.getElementById('notifications').innerHTML=notifications.length?notifications.map(n=>`<div style="padding:9px 0;border-bottom:1px solid #f0d9de"><b>${n.is_read?'':'🔴 '}${esc(n.title)}</b><div>${esc(n.message)}</div><small>${new Date(n.created_at).toLocaleString()}</small></div>`).join(''):'No notifications yet.'}
+async function markAllRead(){const ids=notifications.filter(n=>!n.is_read).map(n=>n.id);if(!ids.length)return;const {error}=await supabase.from('notifications').update({is_read:true}).in('id',ids);if(error){alert(error.message);return}await loadDashboard()}
+function subscribeRealtime(){if(channel||!supabase)return;channel=supabase.channel('bloodconnect-live').on('postgres_changes',{event:'*',schema:'public',table:'notifications'},()=>loadDashboard()).on('postgres_changes',{event:'*',schema:'public',table:'donors'},()=>loadDashboard()).on('postgres_changes',{event:'*',schema:'public',table:'team_members'},()=>loadDashboard()).on('postgres_changes',{event:'*',schema:'public',table:'blood_requests'},()=>loadDashboard()).subscribe()}
+document.getElementById('exportBtn').addEventListener('click',()=>{const rows=tableMap[currentTab+'_data']||[];if(!rows.length){alert('No records to export.');return}const cols=Object.keys(rows[0]);const csv=[cols.join(','),...rows.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`bloodconnect-${currentTab}.csv`;a.click();URL.revokeObjectURL(a.href)});
+if(configured){supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;renderAuth()})}
+</script></body></html>
